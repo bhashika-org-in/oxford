@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Oxford 3000/5000 — Pronunciation</title>
+<script>
+/* apply the stored theme override before the stylesheet to avoid a flash */
+try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search a word…  ( / to focus )" autocomplete="off" autofocus>
+    <button class="btn" id="random" title="Random word from current results">⚄ Random</button>
+    <details class="theme" id="theme">
+      <summary class="btn" title="Theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+        </svg>
+      </summary>
+      <div class="menu">
+        <button type="button" data-theme-set="">System</button>
+        <button type="button" data-theme-set="light">Light</button>
+        <button type="button" data-theme-set="dark">Dark</button>
+      </div>
+    </details>
+  </div>
+  <div class="chips">
+    <span class="meta">Level:</span>
+    <span class="chip on" data-level="">all</span>
+    <span id="levelChips"></span>
+    <span class="meta" style="margin-left:10px">List:</span>
+    <span class="chip on" data-wlist="">all</span>
+    <span class="chip" data-wlist="3k">3K</span>
+    <span class="chip" data-wlist="5k">5K</span>
+    <span class="meta" style="margin-left:10px">POS:</span>
+    <select id="pos" class="chip"><option value="">all</option></select>
+    <span class="count" id="count"></span>
+  </div>
+</header>
+<main>
+  <div class="hint">
+    <kbd>↑</kbd><kbd>↓</kbd> move &nbsp; <kbd>Enter</kbd> play UK then US
+    &nbsp; <kbd>U</kbd>/<kbd>S</kbd> play UK / US &nbsp; <kbd>Esc</kbd> clear
+  </div>
+  <div id="list"></div>
+  <div id="more" class="hint" style="display:none"></div>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
