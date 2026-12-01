@@ -94,6 +94,7 @@ button {
   list-style: none;
   display: flex;
   align-items: center;
+  cursor: pointer;
 }
 .theme summary::-webkit-details-marker {
   display: none;
